@@ -1,0 +1,9 @@
+modules = ["nodejs-22"]
+
+run = "npm run setup && npm start"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["sh", "-c", "npm run setup && npm start"]
