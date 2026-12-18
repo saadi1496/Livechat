@@ -1,0 +1,28 @@
+# VCS
+.git
+.gitignore
+
+# dependencies
+node_modules
+client/node_modules
+
+# runtime data
+data
+data-*
+*.db
+*.db-shm
+*.db-wal
+
+# build output (rebuilt in image)
+client/dist
+
+# verification / local artifacts
+shots
+*.log
+.env
+.env.*
+
+# editor / OS
+.DS_Store
+.idea
+.vscode

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: vyro
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: PUSH_CONTACT
+        value: mailto:admin@yourdomain.com
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: ICE_SERVERS
+        value: stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302
+      - key: TRANSLATE_PROVIDER
+        value: google
+    disk:
+      name: vyro-data
+      mountPath: /data
+      sizeGB: 10

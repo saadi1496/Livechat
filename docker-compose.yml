@@ -1,0 +1,16 @@
+services:
+  vyro:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      PUBLIC_BASE_URL: http://localhost:3000
+      PUSH_CONTACT: mailto:admin@localhost
+    volumes:
+      - vyro_data:/data
+    restart: unless-stopped
+
+volumes:
+  vyro_data:
